@@ -87,6 +87,11 @@ const categories = {
 };
 
 type CategorySlug = keyof typeof categories;
+export function generateStaticParams() {
+  return Object.keys(categories).map((slug) => ({
+    slug,
+  }));
+}
 
 export default async function CategoryPage({
   params,
@@ -154,6 +159,9 @@ export default async function CategoryPage({
                 return (
                   <a
                     key={item.title}
+                    href={item.href}
+  target="_blank"
+  rel="noopener noreferrer"
                     className="group rounded-2xl border border-white/[0.08] bg-[#0D1928] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/30 hover:shadow-lg hover:shadow-cyan-500/5"
                   >
                     <ItemIcon
